@@ -22,6 +22,7 @@ function Home() {
   const [loading, setLoading] = useState(false)
   const [editProduct, setEditProduct] = useState(null)
   const [cart,setCart]=useState([])
+  const handleAddtocart=(product)=>{setCart([...cart,product])}
   const initialForm = {
     name: "",
     description: "",
@@ -160,6 +161,7 @@ function Home() {
     setPage(1)
     setSort(value)
   }
+  <h2> CartItems:{cart.length} </h2>
 
   return (
     <div className="home-shell" id="home">
@@ -225,7 +227,7 @@ function Home() {
               <h2>Product List</h2>
               <p>{products.length} products available</p>
             </div>
-            <ProductList products={products} onEdit={handleEdit} onDelete={handleDelete} />
+            <ProductList products={products} onAddtocart={handleAddtocart} onEdit={handleEdit} onDelete={handleDelete} />
             <Pagination page={page} setPage={setPage} totalPages={totalPages} />
           </div>
         </section>

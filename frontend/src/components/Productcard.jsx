@@ -1,4 +1,4 @@
-function Productcard({ product, onEdit, onDelete,onAddtocart }) {
+function Productcard({ product, onAddtocart, onEdit, onDelete }) {
   const price = Number(product.price || 0).toFixed(2)
 
   const handleDelete = () => {
@@ -18,7 +18,9 @@ function Productcard({ product, onEdit, onDelete,onAddtocart }) {
         </div>
         <span className="product-price">${price}</span>
       </div>
-
+    <button onClick={()=>onAddtocart(product)}>
+      Add to cart
+    </button>
       <p className="product-brand">{product.brand}</p>
       <p className="product-description">{product.description}</p>
 
